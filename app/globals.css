@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-brand: #4B3A3A;
+  --color-brand-light: #6B5050;
+  --color-brand-muted: #7A6B6B;
+  --color-accent: #C9A882;
+  --color-accent-light: #DFC4A3;
+  --color-border: #E8E2DC;
+  --color-cream-deep: #F0EBE4;
+
+  --font-heading: var(--font-frank);
+  --font-body: var(--font-heebo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #4B3A3A;
+  font-family: var(--font-heebo), 'Heebo', sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-frank), 'Frank Ruhl Libre', serif;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* Layered brand-tinted shadow */
+.shadow-brand {
+  box-shadow:
+    0 1px 2px rgba(75, 58, 58, 0.04),
+    0 4px 12px rgba(75, 58, 58, 0.08),
+    0 16px 32px rgba(75, 58, 58, 0.06);
+}
+
+.shadow-brand-hover {
+  box-shadow:
+    0 2px 4px rgba(75, 58, 58, 0.06),
+    0 8px 24px rgba(75, 58, 58, 0.12),
+    0 24px 48px rgba(75, 58, 58, 0.08);
+}
