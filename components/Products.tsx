@@ -7,57 +7,85 @@ const products = [
     name: "מחברת Hastandart Study Essentials",
     price: "₪55",
     description: "מחברת פרימיום עם גומי סגירה עמיד לעיצוב סביבת למידה אופטימלית.",
-    image: null,
-    imagePlaceholder: "400x320",
+    image: "/images/notebook.png",
   },
   {
     name: "ארגונית פונקציונלית",
-    price: "₪120",
+    price: "₪80",
     description: "ארגונית מעוצבת ורחבה לשמירה על סדר מקסימלי בציוד האישי וכלי הכתיבה.",
-    image: "/images/ארגונית.png",
-    imagePlaceholder: "400x320",
+    image: "/images/organizer.png",
   },
   {
     name: "מחשבון מדעי מתקדם KX-1286G",
-    price: "₪95",
+    price: "₪50",
     description: "כלי חיוני לסטודנטים ולאנשי מקצוע.",
-    image: null,
-    imagePlaceholder: "400x320",
+    image: "/images/calculator.png",
   },
   {
     name: "כיסוי הגנה למחשב נייד / טאבלט",
     price: "₪129",
     description: "מגוון צבעים וגדלים להגנה בסטייל.",
-    image: "/images/laptop_case.jpg",
-    imagePlaceholder: "400x320",
+    image: "/images/laptop_case.png",
   },
   {
-    name: "בקבוק שתייה מבודד (Owala)",
-    price: "₪119",
-    description: "שמירה על רוויה וריכוז לאורך כל היום.",
-    image: "/images/owala_ורוד_32.png",
-    imagePlaceholder: "400x320",
+    name: "Owala — בקבוק מבודד 24oz",
+    price: "₪120",
+    description: "שמירה על רוויה וריכוז לאורך כל היום. גודל 24oz, מגוון צבעים.",
+    image: "/images/owala_24.png",
+  },
+  {
+    name: "Owala — בקבוק מבודד 32oz",
+    price: "₪150",
+    description: "גרסת הגודל הגדול — יותר נוזלים, יותר ריכוז. מגוון צבעים.",
+    image: "/images/owala.png",
   },
   {
     name: "מגן מסך Paperlike",
-    price: "₪95",
+    price: "₪50",
     description: "תחושת כתיבה על נייר לדיוק מקסימלי באייפד.",
-    image: "/images/paparlike.jpg",
-    imagePlaceholder: "400x320",
+    image: "/images/paperlike.png",
   },
   {
     name: "כבל Baseus USB-C פרימיום",
-    price: "₪45",
+    price: "₪30",
     description: "טעינה והעברת נתונים מהירה.",
-    image: "/images/type_C_apple_carplay.png",
-    imagePlaceholder: "400x320",
+    image: "/images/cable.png",
+  },
+  {
+    name: "תיק גב ללפטופ",
+    price: "₪100",
+    description: "תיק גב מעוצב ומרופד ללפטופ. זמין בשחור, ורוד, חום וירוק.",
+    image: "/images/bag_black.png",
+  },
+  {
+    name: "עכבר אלחוטי",
+    price: "₪50",
+    description: "עכבר למחשב — נוח, מדויק ומתאים לכל משטח עבודה.",
+    image: "/images/mouse.png",
+  },
+  {
+    name: "מעמד ללפטופ",
+    price: "₪70",
+    description: "מעמד מתכוונן לגובה אידיאלי לעבודה ולמידה נוחה.",
+    image: "/images/laptop_stand.png",
+  },
+  {
+    name: "Apple Pencil Tips",
+    price: "₪20 ליחידה / ₪50 לחבילה",
+    description: "טיפים חלופיים לעט Apple Pencil לתחושת כתיבה מושלמת.",
+    image: "/images/apple_pencil.png",
+  },
+  {
+    name: "תיק לכבלים ואביזרים",
+    price: "₪50",
+    description: "ארגון מושלם לכבלים, אוזניות ואביזרים קטנים — לתיק ולשולחן.",
+    image: "/images/cable_bag.png",
   },
   {
     name: "אביזרים ומחזיקי מפתחות",
-    price: "₪55",
+    price: "₪20",
     description: "טאץ׳ אישי לציוד הלימודי.",
-    image: null,
-    imagePlaceholder: "400x320",
+    image: "/images/accessory.png",
   },
 ];
 
@@ -74,23 +102,14 @@ function ProductCard({ product }: { product: (typeof products)[0] }) {
     <div className="group bg-white rounded-2xl overflow-hidden shadow-brand hover:shadow-brand-hover transition-all duration-500 hover:-translate-y-1 flex flex-col">
       {/* Image */}
       <div className="relative overflow-hidden h-56 bg-[#F0EBE4]">
-        {product.image ? (
-          <img
+        <img
             src={product.image}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             onError={(e) => {
-              const t = e.target as HTMLImageElement;
-              t.src = `https://placehold.co/${product.imagePlaceholder}/F0EBE4/7A6B6B?text=${encodeURIComponent(product.name)}`;
+              (e.target as HTMLImageElement).src = `https://placehold.co/400x320/F0EBE4/7A6B6B?text=+`;
             }}
           />
-        ) : (
-          <img
-            src={`https://placehold.co/${product.imagePlaceholder}/F0EBE4/7A6B6B?text=📦`}
-            alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          />
-        )}
         {/* Color treatment overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#4B3A3A]/20 to-transparent mix-blend-multiply" />
 
