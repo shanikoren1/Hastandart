@@ -1,95 +1,16 @@
 "use client";
 
 import { MessageCircle, Mail } from "lucide-react";
+import productsData from "@/data/products.json";
 
-const products = [
-  {
-    name: "מחברת Hastandart Study Essentials",
-    price: "₪55",
-    description: "מחברת פרימיום עם גומי סגירה עמיד לעיצוב סביבת למידה אופטימלית.",
-    image: "/images/notebook.png",
-  },
-  {
-    name: "ארגונית פונקציונלית",
-    price: "₪80",
-    description: "ארגונית מעוצבת ורחבה לשמירה על סדר מקסימלי בציוד האישי וכלי הכתיבה.",
-    image: "/images/organizer.png",
-  },
-  {
-    name: "מחשבון מדעי מתקדם KX-1286G",
-    price: "₪50",
-    description: "כלי חיוני לסטודנטים ולאנשי מקצוע.",
-    image: "/images/calculator.png",
-  },
-  {
-    name: "כיסוי הגנה למחשב נייד / טאבלט",
-    price: "₪129",
-    description: "מגוון צבעים וגדלים להגנה בסטייל.",
-    image: "/images/laptop_case.png",
-  },
-  {
-    name: "Owala — בקבוק מבודד 24oz",
-    price: "₪120",
-    description: "שמירה על רוויה וריכוז לאורך כל היום. גודל 24oz, מגוון צבעים.",
-    image: "/images/owala_24.png",
-  },
-  {
-    name: "Owala — בקבוק מבודד 32oz",
-    price: "₪150",
-    description: "גרסת הגודל הגדול — יותר נוזלים, יותר ריכוז. מגוון צבעים.",
-    image: "/images/owala.png",
-  },
-  {
-    name: "מגן מסך Paperlike",
-    price: "₪50",
-    description: "תחושת כתיבה על נייר לדיוק מקסימלי באייפד.",
-    image: "/images/paperlike.png",
-  },
-  {
-    name: "כבל Baseus USB-C פרימיום",
-    price: "₪30",
-    description: "טעינה והעברת נתונים מהירה.",
-    image: "/images/cable.png",
-  },
-  {
-    name: "תיק גב ללפטופ",
-    price: "₪100",
-    description: "תיק גב מעוצב ומרופד ללפטופ. זמין בשחור, ורוד, חום וירוק.",
-    image: "/images/bag_black.png",
-  },
-  {
-    name: "עכבר אלחוטי",
-    price: "₪50",
-    description: "עכבר למחשב — נוח, מדויק ומתאים לכל משטח עבודה.",
-    image: "/images/mouse.png",
-  },
-  {
-    name: "מעמד ללפטופ",
-    price: "₪70",
-    description: "מעמד מתכוונן לגובה אידיאלי לעבודה ולמידה נוחה.",
-    image: "/images/laptop_stand.png",
-  },
-  {
-    name: "Apple Pencil Tips",
-    price: "₪20 ליחידה / ₪50 לחבילה",
-    description: "טיפים חלופיים לעט Apple Pencil לתחושת כתיבה מושלמת.",
-    image: "/images/apple_pencil.png",
-  },
-  {
-    name: "תיק לכבלים ואביזרים",
-    price: "₪50",
-    description: "ארגון מושלם לכבלים, אוזניות ואביזרים קטנים — לתיק ולשולחן.",
-    image: "/images/cable_bag.png",
-  },
-  {
-    name: "אביזרים ומחזיקי מפתחות",
-    price: "₪20",
-    description: "טאץ׳ אישי לציוד הלימודי.",
-    image: "/images/accessory.png",
-  },
-];
+type Product = {
+  name: string;
+  price: string;
+  description: string;
+  image: string;
+};
 
-function ProductCard({ product }: { product: (typeof products)[0] }) {
+function ProductCard({ product }: { product: Product }) {
   const whatsappMsg = encodeURIComponent(
     `היי, אני מעוניין/ת להזמין: ${product.name} (${product.price})`
   );
@@ -171,7 +92,7 @@ export default function Products() {
 
         {/* Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {products.map((product) => (
+          {productsData.map((product) => (
             <ProductCard key={product.name} product={product} />
           ))}
         </div>
