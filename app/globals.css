@@ -1,18 +1,31 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #FAF8F5;
-  --color-surface: #FFFFFF;
-  --color-brand: #4B3A3A;
-  --color-brand-light: #6B5050;
-  --color-brand-muted: #7A6B6B;
-  --color-accent: #C9A882;
-  --color-accent-light: #DFC4A3;
-  --color-border: #E8E2DC;
-  --color-cream-deep: #F0EBE4;
+  /* Dark backgrounds */
+  --color-bg-dark:        #041A2A;
+  --color-bg-card:        #0A2540;
 
-  --font-heading: var(--font-frank);
-  --font-body: var(--font-heebo);
+  /* Light backgrounds */
+  --color-bg-light:       #F8F9FC;
+  --color-bg-light-2:     #EEF2FF;
+
+  /* Accent */
+  --color-accent:         #2184F9;
+  --color-accent-light:   #46CAC0;
+
+  /* Text */
+  --color-text-white:     #FFFFFF;
+  --color-text-muted:     #CBD5E1;
+  --color-text-dark:      #0F172A;
+  --color-text-subtle:    #64748B;
+
+  /* Borders */
+  --color-border-dark:    rgba(255,255,255,0.08);
+  --color-border-light:   #E2E8F0;
+
+  /* Fonts */
+  --font-heading: var(--font-outfit);
+  --font-body:    var(--font-inter);
 }
 
 * {
@@ -24,30 +37,15 @@ html {
 }
 
 body {
-  background-color: #FAF8F5;
-  color: #4B3A3A;
-  font-family: var(--font-heebo), 'Heebo', sans-serif;
+  background-color: #041A2A;
+  color: #F8FAFC;
+  font-family: var(--font-inter), 'Inter', sans-serif;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-frank), 'Frank Ruhl Libre', serif;
-  line-height: 1.2;
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  line-height: 1.15;
   letter-spacing: -0.03em;
-}
-
-/* Layered brand-tinted shadow */
-.shadow-brand {
-  box-shadow:
-    0 1px 2px rgba(75, 58, 58, 0.04),
-    0 4px 12px rgba(75, 58, 58, 0.08),
-    0 16px 32px rgba(75, 58, 58, 0.06);
-}
-
-.shadow-brand-hover {
-  box-shadow:
-    0 2px 4px rgba(75, 58, 58, 0.06),
-    0 8px 24px rgba(75, 58, 58, 0.12),
-    0 24px 48px rgba(75, 58, 58, 0.08);
 }

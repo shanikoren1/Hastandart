@@ -6,11 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Hebrew RTL informational landing page for hastandart.com — a premium minimalist productivity/workspace brand.
 
+## Important: Next.js Version
+
+This is Next.js 16, which has breaking changes — APIs, conventions, and file structure may differ from older versions. Read the relevant guide in `node_modules/next/dist/docs/` before writing any Next.js-specific code. Heed deprecation notices.
+
 ## Dev Commands
 
 ```bash
 npm run dev       # Start dev server at http://localhost:3000
 npm run build     # Production build
+npm run start     # Start production server
 npm run lint      # ESLint
 ```
 
@@ -47,6 +52,13 @@ Products without images use `https://placehold.co/` until real assets are provid
 - `app/page.tsx` — assembles all section components
 - `app/globals.css` — Tailwind v4 `@theme` with brand tokens, base RTL styles
 - `components/` — Navbar, Hero, About, Products, ContactCTA, Footer
+
+## Data & API Layer
+
+- `data/products.json` — product catalog (name, price, description, image path)
+- `app/api/get-products/` — GET endpoint serving product data
+- `app/api/save-prices/` — POST endpoint for price updates
+- `app/admin/` — admin page for managing prices
 
 ## Design Rules
 

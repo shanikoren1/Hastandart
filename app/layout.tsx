@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
+import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 
-const frankRuhlLibre = Frank_Ruhl_Libre({
-  variable: "--font-frank",
-  subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500", "700", "900"],
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["700", "900"],
 });
 
-const heebo = Heebo({
-  variable: "--font-heebo",
-  subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Hastandart | שדרוג סביבת העבודה שלך",
+  title: "Shani Koren — Hastandart | Human AI Interaction",
   description:
-    "הסטנדרט הוא מותג לשדרוג החיים שלך, המיועד לאנשים שלא מתפשרים על איכות סביבת העבודה שלהם.",
+    "The platform for people who lead in the age of AI. Coming July 2026.",
 };
 
 export default function RootLayout({
@@ -27,9 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="he"
-      dir="rtl"
-      className={`${frankRuhlLibre.variable} ${heebo.variable}`}
+      lang="en"
+      dir="ltr"
+      className={`${outfit.variable} ${inter.variable}`}
     >
       <body className="min-h-screen">{children}</body>
     </html>
