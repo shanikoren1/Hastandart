@@ -174,15 +174,6 @@ export default function Home() {
             Curious. Driven. Always building.
           </h2>
 
-          {/* Photo */}
-          <div className="mb-10">
-            <img
-              src="/images/shani.jpg"
-              alt="Shani Koren"
-              className="rounded-2xl object-cover"
-              style={{ width: "160px", height: "200px", objectPosition: "center top" }}
-            />
-          </div>
 
           <p
             className="text-lg leading-relaxed mb-5"
