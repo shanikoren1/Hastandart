@@ -135,6 +135,16 @@ export default function Home() {
             and I&apos;m here to keep learning and doing exactly that.
           </p>
 
+          {/* Photo */}
+          <div className="mb-10">
+            <img
+              src="/images/shani.jpg"
+              alt="Shani Koren"
+              className="rounded-2xl object-cover"
+              style={{ width: "160px", height: "200px", objectPosition: "center top" }}
+            />
+          </div>
+
           {/* Role pills */}
           <div className="flex flex-wrap gap-2">
             {[
@@ -209,19 +219,18 @@ export default function Home() {
             what we can build inside it.
           </p>
 
-          {/* Article link placeholder */}
-          {/* Uncomment and add URL when ready:
           <a
-            href="YOUR_LINKEDIN_POST_URL"
+            href="https://www.linkedin.com/posts/shani-koren-hastandart_%D7%9E%D7%AA%D7%99-%D7%94%D7%91%D7%A0%D7%AA%D7%99-%D7%A9%D7%94%D7%A2%D7%95%D7%9C%D7%9D-%D7%94%D7%A9%D7%AA%D7%A0%D7%94-%D7%9C%D7%A4%D7%A0%D7%99-%D7%97%D7%A6%D7%99-%D7%A9%D7%A0%D7%94-activity-7442960615947685889-o75A"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-8 text-sm font-semibold"
+            className="inline-flex items-center gap-2 mt-8 text-sm font-semibold transition-opacity hover:opacity-70"
             style={{ color: "#46CAC0", fontFamily: "var(--font-inter)" }}
           >
             Read the full article
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
           </a>
-          */}
         </div>
       </section>
 
