@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
+import { LabsButton } from "../components/LabsButton";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -31,7 +32,10 @@ export default function RootLayout({
       dir="ltr"
       className={`${outfit.variable} ${inter.variable}`}
     >
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        {children}
+        <LabsButton />
+      </body>
     </html>
   );
 }

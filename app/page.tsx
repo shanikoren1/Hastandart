@@ -1,4 +1,13 @@
+"use client";
+
+import { useState } from "react";
+import dynamic from "next/dynamic";
+
+const SurveyModal = dynamic(() => import("../components/SurveyModal"), { ssr: false });
+
 export default function Home() {
+  const [showModal, setShowModal] = useState(false);
+
   return (
     <main>
       {/* HERO */}
@@ -83,6 +92,32 @@ export default function Home() {
           >
             life is like a box of chocolates.
           </p>
+
+          {/* Lead Magnet CTA — prominent in hero */}
+          <div className="mt-12">
+            <button
+              onClick={() => setShowModal(true)}
+              className="group inline-flex items-center gap-3 px-8 py-4 font-bold text-white rounded-full transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+              style={{
+                background: "linear-gradient(135deg, #46CAC0 0%, #2184F9 60%, #5925DC 100%)",
+                fontFamily: "var(--font-inter)",
+                fontSize: "1rem",
+                letterSpacing: "-0.01em",
+                boxShadow: "0 6px 30px rgba(70,202,192,0.35)",
+              }}
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3 2h12a1 1 0 011 1v2a1 1 0 01-.293.707l-4.414 4.414A1 1 0 0011 10.83V15l-4-2v-2.17a1 1 0 00-.293-.707L2.293 5.707A1 1 0 012 5V3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              Get the 2026 Human Edge Guide (PDF)
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            <p className="mt-3 text-xs" style={{ color: "rgba(255,255,255,0.3)", fontFamily: "var(--font-inter)" }}>
+              Free · Instant · No spam
+            </p>
+          </div>
         </div>
 
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
@@ -149,6 +184,24 @@ export default function Home() {
             className="mt-10 mx-auto h-1 rounded-full"
             style={{ width: "60px", background: "linear-gradient(90deg, #5925DC, #2184F9)" }}
           />
+
+          {/* Secondary CTA in coming-soon section */}
+          <button
+            onClick={() => setShowModal(true)}
+            className="mt-10 inline-flex items-center gap-2 px-7 py-3.5 font-semibold rounded-full transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            style={{
+              border: "2px solid #5925DC",
+              color: "#5925DC",
+              fontFamily: "var(--font-inter)",
+              fontSize: "0.95rem",
+              backgroundColor: "transparent",
+            }}
+          >
+            Get the 2026 Human Edge Guide (PDF)
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -286,6 +339,9 @@ export default function Home() {
           2026 Hastandart
         </p>
       </footer>
+
+      {/* Survey Modal */}
+      {showModal && <SurveyModal onClose={() => setShowModal(false)} />}
     </main>
   );
 }
