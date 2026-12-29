@@ -26,44 +26,27 @@ node screenshot.mjs http://localhost:3000
 
 ## Brand
 
-- **Language**: Hebrew, RTL — `dir="rtl"` on root `<html>`
-- **Primary color**: `#4B3A3A` (dark brown) — used for text, buttons, accents
-- **Background**: `#FAF8F5` (warm cream)
-- **Accent**: `#C9A882` (warm gold)
-- **Font pairing**: Frank Ruhl Libre (serif headings) + Heebo (body, Hebrew-optimized)
+- **Language**: Hebrew, RTL (`dir="rtl"`, `lang="he"`)
+- **Look**: warm sunset tones over a dark night background (`#0C0C11`), orange-to-peach gradient (`#FF7A2F` → `#FFE1BF`), matching shanikoren.com
+- **Fonts**: Outfit (headings) + Inter (body), Heebo for Hebrew. Self-hosted in `public/fonts/` — never load them from Google
+- **Copy**: one short sentence per section. Never invent testimonials, numbers or clients
 
 ## Contact CTAs
 
 - WhatsApp: `https://wa.me/972545212666`
-- Email: `mailto:hastandart1@gmail.com`
-
-## Image Assets
-
-Place all images in `public/images/`. Expected files:
-- `logo_standart_.png` — navbar + hero
-- `תמונת_רקע.jpg` — hero full-bleed background
-- `ארגונית.png`, `laptop_case.jpg`, `owala_ורוד_32.png`, `paparlike.jpg`, `type_C_apple_carplay.png` — product images
-
-Products without images use `https://placehold.co/` until real assets are provided.
+- Email: `mailto:hello@hastandart.com`
 
 ## Architecture
 
-- `app/layout.tsx` — root layout, `dir="rtl"` + `lang="he"`, Google Fonts (Frank Ruhl Libre + Heebo)
-- `app/page.tsx` — assembles all section components
-- `app/globals.css` — Tailwind v4 `@theme` with brand tokens, base RTL styles
-- `components/` — Navbar, Hero, About, Products, ContactCTA, Footer
-
-## Data & API Layer
-
-- `data/products.json` — product catalog (name, price, description, image path)
-- `app/api/get-products/` — GET endpoint serving product data
-- `app/api/save-prices/` — POST endpoint for price updates
-- `app/admin/` — admin page for managing prices
+- `public/home.html` — the whole landing page (static HTML, inline CSS and JS), served at `/`
+- `public/privacy.html`, `terms.html`, `accessibility.html` — legal pages, served at `/privacy`, `/terms`, `/accessibility`
+- `next.config.ts` — `beforeFiles` rewrites that map the clean URLs to those files
+- `public/llms.txt`, `robots.txt`, `sitemap.xml` — search and AI-engine files; keep the FAQ in `home.html`, its JSON-LD and `llms.txt` in sync
+- `app/api/survey/` — POST endpoint for the guide form (forwards to Formspree, records marketing consent)
+- `app/layout.tsx` — only wraps Next.js fallbacks such as the 404 page
 
 ## Design Rules
 
-- Tailwind v4 is used (`@import "tailwindcss"` in globals.css, `@theme` block for custom tokens)
-- Custom brand colors defined in `globals.css @theme` — not in a config file
-- Shadows: layered, brown-tinted, low opacity
-- No default Tailwind blue/indigo — brand brown `#4B3A3A` is primary
-- Every interactive element must have hover + focus-visible + active states
+- Every clickable thing is a filled shape with a verb and an arrow, with hover, focus-visible and active states
+- Motion never blocks reading or a click; with reduced motion the page is complete and still
+- Check desktop and phone, no horizontal scroll, and run an accessibility check before shipping

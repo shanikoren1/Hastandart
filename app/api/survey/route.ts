@@ -2,7 +2,7 @@ const FORMSPREE_URL = "https://formspree.io/f/mkokewkq";
 
 export async function POST(request: Request) {
   try {
-    const { email, fear, automation, parenting } = await request.json();
+    const { email, fear, automation, parenting, marketing } = await request.json();
 
     if (!email || !fear || !automation || !parenting) {
       return Response.json({ error: "All fields are required." }, { status: 400 });
@@ -20,6 +20,8 @@ export async function POST(request: Request) {
         "Fear of AI": fear,
         "Automation Time": automation,
         "Parenting Concern": parenting,
+        // Marketing emails only go to people who ticked the consent box.
+        "Marketing consent": marketing === true ? "yes" : "no",
       }),
     });
 
